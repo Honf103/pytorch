@@ -569,9 +569,26 @@ A non-exhaustive but growing list needs to mention: [Trevor Killeen](https://git
 
 Note: This project is unrelated to [hughperkins/pytorch](https://github.com/hughperkins/pytorch) with the same name. Hugh is a valuable contributor to the Torch community and has helped with many things Torch and PyTorch.
 
-## License
+## Example for Beginners: Understanding PyTorch Tensors
+This section provides a beginner-friendly introduction to PyTorch tensors and basic operations.
+It demonstrates how to create tensors, perform arithmetic operations, and convert between
+different data types. By following this example, new users can quickly understand
+the core concepts of PyTorch.
 
-PyTorch has a BSD-style license, as found in the [LICENSE](LICENSE) file.
-
-This section was added as part of the CE6146 Deep Learning assignment to practice GitHub workflow.
-Contributor: 114522604
+### 1. Importing PyTorch
+import torch
+### 1. Creating Tensors
+Tensors are the core data structure in PyTorch, similar to NumPy arrays but with GPU support.
+x = torch.tensor([1.0, 2.0, 3.0]) -> Create a 1D tensor
+y = torch.tensor([[1, 2, 3], [4, 5, 6]]) -> Create a 2D tensor (matrix)
+z = torch.rand(2, 3) -> Create a tensor with random values
+### 3. Basic Tensor Operations
+You can perform arithmetic operations on tensors directly:
+sum_tensor = x + torch.tensor([4.0, 5.0, 6.0]) -> Add
+mul_tensor = x * torch.tensor([2.0, 3.0, 4.0]) -> Element-wise multiplication
+matrix_mul = torch.matmul(y, z.T) -> Matrix multiplication
+### 4. Changing Data Types and Device
+x_float = x.float() -> Convert to float
+if torch.cuda.is_available(): -> Move tensor to GPU if available
+    x_cuda = x.to('cuda')
+    print("x on GPU:", x_cuda)
